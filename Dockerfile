@@ -8,7 +8,7 @@
 # build only needs uv, the lockfile, and the source — nothing from this stage
 # ships except the resulting /app/.venv.
 # ---------------------------------------------------------------------------
-FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:b093dbbd7963c765325ecdf866d42915f5327e135569f9dae9c77cac63559bf2 AS builder
+FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:7e6ab7c586d3c3f04c87402afbd6ff91173fc7b127f4ee76e89c57e95a7cfca6 AS builder
 
 # Fail fast, build a self-contained venv, and never reach back out to PyPI for
 # anything not already pinned in uv.lock.
