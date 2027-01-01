@@ -8,7 +8,7 @@
 # build only needs uv, the lockfile, and the source — nothing from this stage
 # ships except the resulting /app/.venv.
 # ---------------------------------------------------------------------------
-FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:7e6ab7c586d3c3f04c87402afbd6ff91173fc7b127f4ee76e89c57e95a7cfca6 AS builder
+FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:e77ac878fd4efce2e1def4c187ce5c96b81ad57ef7a744adb29e668650479e02 AS builder
 
 # Fail fast, build a self-contained venv, and never reach back out to PyPI for
 # anything not already pinned in uv.lock.
@@ -47,7 +47,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # non-root user, and copy in only the prebuilt venv — no uv, no compilers, no
 # source build artifacts.
 # ---------------------------------------------------------------------------
-FROM python:3.14-slim-trixie@sha256:cea0e6040540fb2b965b6e7fb5ffa00871e632eef63719f0ea54bca189ce14a6 AS runtime
+FROM python:3.15-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS runtime
 
 # Predictable, unbuffered Python; put the venv first on PATH so `uvicorn` and
 # the interpreter resolve to the synced environment.
